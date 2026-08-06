@@ -1,0 +1,1133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Партнёрская программа 5LB: как работает промокод, как привязать клиента и как получить выплату.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23e85d04%22/></svg>">
+<title>Партнёрская программа 5LB — как всё работает</title>
+<style>
+  :root {
+    --ground: #ffffff;
+    --surface: #f4f1ed;
+    --surface-2: #eae4db;
+    --ink: #1a1512;
+    --ink-soft: #5f554b;
+    --ink-faint: #8a7f73;
+    --line: #ddd5ca;
+    --accent: #e85d04;
+    --accent-text: #a93c02;
+    --accent-wash: #fdf0e6;
+    --money: #1b5e43;
+    --money-wash: #e8f2ed;
+    --warn: #8a5a00;
+    --warn-wash: #fbf3e0;
+
+    --font-display: "Arial Black", "Helvetica Neue", "Segoe UI Black", Impact, sans-serif;
+    --font-body: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --font-ui: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+
+    --step: clamp(1rem, 0.9rem + 0.5vw, 1.125rem);
+    --measure: 62ch;
+    --radius: 4px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #131009;
+      --surface: #1c1813;
+      --surface-2: #272019;
+      --ink: #f4efe8;
+      --ink-soft: #ab9f92;
+      --ink-faint: #8b8074;
+      --line: #342c23;
+      --accent: #ff7a2f;
+      --accent-text: #ffa463;
+      --accent-wash: #2a1a0d;
+      --money: #56c496;
+      --money-wash: #10241c;
+      --warn: #e0ab4d;
+      --warn-wash: #2a2011;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground: #131009;
+    --surface: #1c1813;
+    --surface-2: #272019;
+    --ink: #f4efe8;
+    --ink-soft: #ab9f92;
+    --ink-faint: #8b8074;
+    --line: #342c23;
+    --accent: #ff7a2f;
+    --accent-text: #ffa463;
+    --accent-wash: #2a1a0d;
+    --money: #56c496;
+    --money-wash: #10241c;
+    --warn: #e0ab4d;
+    --warn-wash: #2a2011;
+  }
+
+  :root[data-theme="light"] {
+    --ground: #ffffff;
+    --surface: #f4f1ed;
+    --surface-2: #eae4db;
+    --ink: #1a1512;
+    --ink-soft: #5f554b;
+    --ink-faint: #8a7f73;
+    --line: #ddd5ca;
+    --accent: #e85d04;
+    --accent-text: #a93c02;
+    --accent-wash: #fdf0e6;
+    --money: #1b5e43;
+    --money-wash: #e8f2ed;
+    --warn: #8a5a00;
+    --warn-wash: #fbf3e0;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: var(--step);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 4vw, 3rem);
+  }
+
+  /* ---------- hero ---------- */
+
+  .hero {
+    padding: clamp(3rem, 8vw, 6rem) 0 clamp(2rem, 5vw, 3.5rem);
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .mark::before {
+    content: "";
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: none;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 7.5vw, 5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    text-wrap: balance;
+    margin: 0 0 1.25rem;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .lede {
+    max-width: var(--measure);
+    font-size: clamp(1.05rem, 0.95rem + 0.6vw, 1.3rem);
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  /* ---------- layout ---------- */
+
+  .body-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 5vw, 3.5rem);
+    padding: clamp(2rem, 5vw, 3.5rem) 0 5rem;
+  }
+
+  @media (min-width: 940px) {
+    .body-grid {
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: 4rem;
+    }
+  }
+
+  nav.toc {
+    align-self: start;
+  }
+
+  @media (min-width: 940px) {
+    nav.toc {
+      position: sticky;
+      top: 2rem;
+    }
+  }
+
+  .toc-label {
+    font-family: var(--font-ui);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 0.9rem;
+  }
+
+  .toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+  }
+
+  .toc a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-left: 2px solid var(--line);
+    padding-left: 0.7rem;
+    display: block;
+  }
+
+  .toc a:hover,
+  .toc a:focus-visible {
+    color: var(--accent-text);
+    border-left-color: var(--accent);
+  }
+
+  main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(3rem, 7vw, 4.5rem);
+  }
+
+  section {
+    scroll-margin-top: 2rem;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.1rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    text-wrap: balance;
+    margin: 0 0 1.2rem;
+  }
+
+  h3 {
+    font-family: var(--font-ui);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0 0 0.5rem;
+  }
+
+  p {
+    max-width: var(--measure);
+    margin: 0 0 1rem;
+  }
+
+  p:last-child { margin-bottom: 0; }
+
+  strong { font-weight: 700; }
+
+  .flow { display: flex; flex-direction: column; gap: 1rem; }
+
+  /* ---------- steps ---------- */
+
+  .steps {
+    list-style: none;
+    counter-reset: step;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .steps li {
+    counter-increment: step;
+    background: var(--ground);
+    padding: 1.4rem clamp(1rem, 3vw, 1.6rem);
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    gap: 0 1rem;
+    align-items: start;
+  }
+
+  .steps li::before {
+    content: counter(step);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--accent);
+    padding-top: 0.1rem;
+  }
+
+  .steps h3 { margin-bottom: 0.35rem; }
+  .steps p { color: var(--ink-soft); }
+
+  /* ---------- callouts ---------- */
+
+  .callout {
+    padding: clamp(1.1rem, 3vw, 1.5rem);
+    border-left: 3px solid var(--accent);
+    background: var(--accent-wash);
+  }
+
+  .callout.warn { border-left-color: var(--warn); background: var(--warn-wash); }
+  .callout.money { border-left-color: var(--money); background: var(--money-wash); }
+
+  .callout p { max-width: 58ch; }
+
+  .callout-kicker {
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .callout.warn .callout-kicker { color: var(--warn); }
+  .callout.money .callout-kicker { color: var(--money); }
+
+  /* ---------- promo code display ---------- */
+
+  .code-demo {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: clamp(1.2rem, 3vw, 1.8rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+
+  .code-chip {
+    font-family: var(--font-mono);
+    font-size: clamp(1.2rem, 1rem + 1vw, 1.7rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    background: var(--ink);
+    color: var(--ground);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius);
+  }
+
+  .code-note {
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    max-width: 34ch;
+  }
+
+  /* ---------- where-to-enter cards ---------- */
+
+  .ways {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 640px) {
+    .ways { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .way {
+    border: 1px solid var(--line);
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    background: var(--ground);
+  }
+
+  .way-tag {
+    font-family: var(--font-ui);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .way h3 { font-size: 0.98rem; margin: 0; }
+
+  .way p {
+    font-family: var(--font-ui);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .path {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--accent-text);
+    margin-top: auto;
+    padding-top: 0.6rem;
+  }
+
+  /* ---------- rules ---------- */
+
+  .rules {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .rules li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .rules li:first-child { border-top: 1px solid var(--line); }
+
+  .rule-head {
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-size: 0.98rem;
+  }
+
+  .rules p {
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 60ch;
+  }
+
+  /* ---------- calculator ---------- */
+
+  .calc {
+    border: 2px solid var(--ink);
+    background: var(--surface);
+  }
+
+  .calc-head {
+    padding: 1.2rem clamp(1.1rem, 3vw, 1.6rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .calc-head h3 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    font-size: 1.15rem;
+    margin: 0 0 0.3rem;
+  }
+
+  .calc-head p {
+    font-family: var(--font-ui);
+    font-size: 0.87rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .calc-body {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 720px) {
+    .calc-body { grid-template-columns: 1.15fr 1fr; }
+  }
+
+  .calc-inputs {
+    padding: clamp(1.1rem, 3vw, 1.6rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  .field { display: flex; flex-direction: column; gap: 0.5rem; }
+
+  .field-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    font-family: var(--font-ui);
+  }
+
+  .field-top label {
+    font-size: 0.87rem;
+    font-weight: 700;
+  }
+
+  .field-value {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 3px;
+    background: var(--surface-2);
+    border-radius: 3px;
+    outline-offset: 6px;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--ground);
+    box-shadow: 0 0 0 1px var(--accent);
+    cursor: pointer;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--ground);
+    box-shadow: 0 0 0 1px var(--accent);
+    cursor: pointer;
+    border-color: var(--ground);
+  }
+
+  .calc-out {
+    padding: clamp(1.1rem, 3vw, 1.6rem);
+    background: var(--ground);
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    justify-content: center;
+  }
+
+  @media (min-width: 720px) {
+    .calc-out { border-top: 0; border-left: 1px solid var(--line); }
+  }
+
+  .out-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .out-label {
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .out-number {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 1.3rem + 2.2vw, 2.6rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .out-number.money { color: var(--money); }
+
+  .out-sub {
+    font-family: var(--font-ui);
+    font-size: 0.84rem;
+    color: var(--ink-soft);
+  }
+
+  .calc-foot {
+    padding: 0.9rem clamp(1.1rem, 3vw, 1.6rem);
+    border-top: 1px solid var(--line);
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- payout ---------- */
+
+  .payout {
+    display: grid;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 720px) {
+    .payout { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .payout-step {
+    background: var(--ground);
+    padding: 1.3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .payout-step .way-tag { color: var(--money); }
+
+  .payout-step p {
+    font-family: var(--font-ui);
+    font-size: 0.89rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  /* ---------- excluded ---------- */
+
+  .excl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .excl span {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    padding: 0.35rem 0.7rem;
+    border: 1px dashed var(--line);
+    color: var(--ink-soft);
+    border-radius: var(--radius);
+  }
+
+  /* ---------- faq ---------- */
+
+  .faq {
+    border-top: 1px solid var(--line);
+  }
+
+  details {
+    border-bottom: 1px solid var(--line);
+  }
+
+  summary {
+    cursor: pointer;
+    padding: 1rem 2rem 1rem 0;
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-size: 0.98rem;
+    list-style: none;
+    position: relative;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+
+  summary::after {
+    content: "+";
+    position: absolute;
+    right: 0.2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-mono);
+    font-size: 1.2rem;
+    color: var(--accent);
+  }
+
+  details[open] summary::after { content: "–"; }
+
+  summary:hover, summary:focus-visible { color: var(--accent-text); }
+
+  details .answer {
+    padding: 0 0 1.2rem;
+  }
+
+  details .answer p {
+    font-family: var(--font-ui);
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- footer ---------- */
+
+  footer {
+    border-top: 2px solid var(--ink);
+    padding: 2.5rem 0 4rem;
+    font-family: var(--font-ui);
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+
+  footer p { max-width: 58ch; }
+
+  footer strong { color: var(--ink); }
+
+  a { color: var(--accent-text); }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div class="mark">5LB · Партнёрская программа</div>
+    <h1>Ваши подписчики покупают — <em>вы получаете процент</em></h1>
+    <p class="lede">
+      Здесь всё, что нужно знать: как закрепить за собой клиента, сколько вы за это
+      получаете и как вывести деньги. Пять минут чтения — и вопросов не останется.
+    </p>
+  </header>
+
+  <div class="body-grid">
+
+    <nav class="toc" aria-label="Разделы">
+      <div class="toc-label">На странице</div>
+      <ol>
+        <li><a href="#how">Как это работает</a></li>
+        <li><a href="#promo">Ваш промокод</a></li>
+        <li><a href="#where">Куда его вводить</a></li>
+        <li><a href="#rules">Четыре правила</a></li>
+        <li><a href="#money">Сколько выходит</a></li>
+        <li><a href="#payout">Как забрать деньги</a></li>
+        <li><a href="#limits">Что не считается</a></li>
+        <li><a href="#faq">Если не сработало</a></li>
+      </ol>
+    </nav>
+
+    <main>
+
+      <section id="how">
+        <h2>Как это работает</h2>
+        <p>
+          У вас есть личный промокод. Когда человек вводит его в приложении 5LB, он
+          закрепляется за вами на год. Дальше он просто покупает как обычно — а вам
+          автоматически капает процент с каждой его покупки. Ничего делать не нужно.
+        </p>
+        <ol class="steps">
+          <li>
+            <div>
+              <h3>Вы даёте человеку свой промокод</h3>
+              <p>В сторис, в описании профиля, голосом на съёмке — где угодно.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Он вводит код в приложении</h3>
+              <p>Один раз. После этого он ваш клиент на 365 дней, и код больше вводить не надо.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Он покупает — вам начисляется процент</h3>
+              <p>С каждой его покупки, в любом магазине сети и на сайте. Приходит на вашу
+                 партнёрскую карту в приложении.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="promo">
+        <h2>Ваш промокод</h2>
+
+        <div class="code-demo">
+          <span class="code-chip">ВАШКОД</span>
+          <span class="code-note">
+            Смотрите свой код в приложении 5LB: Профиль → Партнёрская программа.
+            Регистр не важен — можно писать как удобно.
+          </span>
+        </div>
+
+        <div class="flow" style="margin-top:1.5rem">
+          <div class="callout warn">
+            <span class="callout-kicker">Главное недоразумение</span>
+            <p>
+              <strong>Промокод не даёт скидку.</strong> Он не уменьшает чек, его нельзя
+              «применить на кассе» или ввести в корзине на сайте. Его задача одна —
+              закрепить человека за вами, чтобы вы получали процент с его покупок.
+            </p>
+            <p>
+              Если вы скажете подписчику «введи мой промокод и получишь скидку» — он
+              попробует назвать код продавцу, ничего не произойдёт, и он решит, что код
+              сломан. Так теряется большинство клиентов.
+            </p>
+          </div>
+
+          <div class="callout money">
+            <span class="callout-kicker">Что сказать правильно</span>
+            <p>
+              «Скачай приложение 5LB, введи в профиле мой код — тебе сразу упадут
+              приветственные бонусы на первую покупку».
+            </p>
+            <p>
+              Это правда и это работает: за привязку новый клиент получает от вас
+              приветственные бонусы на свой счёт. Точную сумму смотрите в своих условиях.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="where">
+        <h2>Куда его вводить</h2>
+        <p>Есть ровно три места, где код срабатывает. Больше нигде.</p>
+        <div class="ways">
+          <div class="way">
+            <span class="way-tag">Основной способ</span>
+            <h3>Приложение 5LB</h3>
+            <p>Клиент открывает профиль и вводит код в поле промокода.</p>
+            <div class="path">Профиль → Ввести промокод</div>
+          </div>
+          <div class="way">
+            <span class="way-tag">То же самое</span>
+            <h3>Телеграм-бот</h3>
+            <p>Если клиенту удобнее бот — там то же поле, работает одинаково.</p>
+            <div class="path">@pro_5lb_bot → Профиль</div>
+          </div>
+          <div class="way">
+            <span class="way-tag">Только для новых</span>
+            <h3>Продавец в магазине</h3>
+            <p>Если человека регистрирует продавец прямо на кассе — он может вписать
+               ваш код при регистрации.</p>
+            <div class="path">Только при первой регистрации</div>
+          </div>
+        </div>
+        <div class="callout warn" style="margin-top:1.5rem">
+          <span class="callout-kicker">Важная разница</span>
+          <p>
+            Продавец может вписать код только тому, кого регистрирует впервые. Если
+            человек уже зарегистрирован в 5LB — продавец привязать его к вам не сможет,
+            это делает только сам клиент через приложение.
+          </p>
+        </div>
+      </section>
+
+      <section id="rules">
+        <h2>Четыре правила</h2>
+        <ul class="rules">
+          <li>
+            <span class="rule-head">Промокод вводится один раз за всю жизнь аккаунта</span>
+            <p>
+              Если человек когда-либо вводил чей-то промокод или реферальный код — он уже
+              закреплён, и ваш код он ввести не сможет. Увидит «Вы уже вводили промокод».
+              Поэтому ваша аудитория — те, кто ещё не привязан ни к кому.
+            </p>
+          </li>
+          <li>
+            <span class="rule-head">Свой код себе ввести нельзя</span>
+            <p>Система это видит и не пропустит.</p>
+          </li>
+          <li>
+            <span class="rule-head">Клиент закреплён за вами на 365 дней</span>
+            <p>
+              Отсчёт идёт с момента привязки. Весь год вы получаете процент со всех его
+              покупок. После года начисления прекращаются.
+            </p>
+          </li>
+          <li>
+            <span class="rule-head">Условия у каждого партнёра свои</span>
+            <p>
+              Процент, курс обмена и размер приветственного бонуса настраиваются
+              индивидуально. Ваши цифры — в приложении, в разделе партнёрской программы.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="money">
+        <h2>Сколько выходит</h2>
+        <p>
+          Процент считается от суммы чека. Подвигайте ползунки, чтобы прикинуть свой
+          доход — цифры пересчитываются сразу.
+        </p>
+
+        <div class="calc">
+          <div class="calc-head">
+            <h3>Калькулятор дохода</h3>
+            <p>Прикидка на месяц. Точные условия — в вашем профиле.</p>
+          </div>
+          <div class="calc-body">
+            <div class="calc-inputs">
+              <div class="field">
+                <div class="field-top">
+                  <label for="clients">Покупок ваших клиентов в месяц</label>
+                  <span class="field-value" id="clients-val">20</span>
+                </div>
+                <input type="range" id="clients" min="1" max="150" value="20" step="1">
+              </div>
+              <div class="field">
+                <div class="field-top">
+                  <label for="check">Средний чек, ₽</label>
+                  <span class="field-value" id="check-val">3 000</span>
+                </div>
+                <input type="range" id="check" min="500" max="15000" value="3000" step="100">
+              </div>
+              <div class="field">
+                <div class="field-top">
+                  <label for="pct">Ваш процент</label>
+                  <span class="field-value" id="pct-val">10%</span>
+                </div>
+                <input type="range" id="pct" min="5" max="15" value="10" step="1">
+              </div>
+            </div>
+            <div class="calc-out">
+              <div class="out-block">
+                <span class="out-label">Начислено за месяц</span>
+                <span class="out-number" id="out-bonus">6 000</span>
+                <span class="out-sub">бонусов на партнёрскую карту</span>
+              </div>
+              <div class="out-block">
+                <span class="out-label">За год</span>
+                <span class="out-number money" id="out-year">72 000</span>
+                <span class="out-sub">бонусов, если темп сохранится</span>
+              </div>
+              <div class="out-block">
+                <span class="out-label">До ближайшей выплаты</span>
+                <span class="out-sub" id="out-payout">Хватает на вывод уже в первый месяц</span>
+              </div>
+            </div>
+          </div>
+          <div class="calc-foot">
+            Расчёт приблизительный: часть суммы, которую клиент оплатил бонусами,
+            в базу не входит.
+          </div>
+        </div>
+      </section>
+
+      <section id="payout">
+        <h2>Как забрать деньги</h2>
+        <p>
+          Начисления приходят бонусами на партнёрскую карту. Чтобы получить их деньгами —
+          три действия в приложении.
+        </p>
+        <div class="payout">
+          <div class="payout-step">
+            <span class="way-tag">Шаг 1</span>
+            <h3>Обменять бонусы на рубли</h3>
+            <p>Вручную, в разделе партнёрской программы. Сами бонусы автоматически
+               в рубли не превращаются — пока вы не нажмёте обмен, они лежат на карте.</p>
+          </div>
+          <div class="payout-step">
+            <span class="way-tag">Шаг 2</span>
+            <h3>Оставить заявку на вывод</h3>
+            <p>Минимальная сумма — 5 000 ₽, суммы кратны 5 000. Указываете телефон
+               и телеграм для связи.</p>
+          </div>
+          <div class="payout-step">
+            <span class="way-tag">Шаг 3</span>
+            <h3>Получить выплату</h3>
+            <p>Заявку обрабатывает наш менеджер. Статус видно в истории заявок
+               в приложении.</p>
+          </div>
+        </div>
+        <div class="callout money" style="margin-top:1.5rem">
+          <span class="callout-kicker">Не пропустите</span>
+          <p>
+            Бонусы на партнёрской карте не сгорают, но и не превращаются в деньги сами.
+            Многие копят и забывают сделать обмен — проверяйте карту раз в месяц.
+          </p>
+        </div>
+      </section>
+
+      <section id="limits">
+        <h2>Что не считается</h2>
+        <p>Несколько ситуаций, когда процент не начислится или будет меньше ожидаемого.</p>
+
+        <ul class="rules">
+          <li>
+            <span class="rule-head">Часть чека, оплаченная бонусами</span>
+            <p>
+              Если клиент оплатил половину покупки своими бонусами — процент считается
+              только с той половины, что оплачена деньгами.
+            </p>
+          </li>
+          <li>
+            <span class="rule-head">Товары из списка исключений</span>
+            <p>Сейчас в него входят:</p>
+            <div class="excl" style="margin-top:0.6rem">
+              <span>Бренд BOMBBAR</span>
+              <span>Категория «Батончики»</span>
+            </div>
+            <p>Список может меняться — актуальный всегда в приложении.</p>
+          </li>
+          <li>
+            <span class="rule-head">Возврат покупки</span>
+            <p>
+              Если клиент вернул товар, начисленный вам процент по этому чеку тоже
+              откатывается. Это нормально и происходит автоматически.
+            </p>
+          </li>
+          <li>
+            <span class="rule-head">Покупки после года привязки</span>
+            <p>Через 365 дней с момента привязки начисления по этому клиенту прекращаются.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="faq" class="faq-wrap">
+        <h2>Если не сработало</h2>
+        <div class="faq">
+          <details>
+            <summary>Клиент говорит, что промокод не работает</summary>
+            <div class="answer">
+              <p>
+                Почти всегда одно из двух: либо он пытался назвать код на кассе или ввести
+                в корзине на сайте — там код не действует; либо он уже вводил чей-то код
+                раньше и потому закреплён за другим человеком.
+              </p>
+              <p>
+                Попросите его открыть приложение, зайти в профиль и ввести код там.
+                Если появится сообщение «Вы уже вводили промокод» — значит, второй случай,
+                и привязать его уже не получится.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>У меня нет промокода в приложении</summary>
+            <div class="answer">
+              <p>
+                Такое бывает, если заявку одобрили, а код ещё не завели. Напишите нам —
+                заведём в тот же день. Без кода привязать клиентов невозможно.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>Клиент купил, а начисления нет</summary>
+            <div class="answer">
+              <p>
+                Проверьте: покупал ли он по своей карте 5LB (без карты покупка не привязана
+                ни к кому), не оплатил ли он всё бонусами, не из списка ли исключений товар,
+                и не прошёл ли год с момента привязки.
+              </p>
+              <p>Если ничего из этого не подходит — напишите нам номер клиента и дату покупки, посмотрим.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Списали больше бонусов, чем нужно</summary>
+            <div class="answer">
+              <p>
+                Сразу напишите в поддержку: номер телефона, магазин, дату и время покупки.
+                Мы поднимаем чек и возвращаем разницу. Не ждите — чем свежее покупка,
+                тем быстрее разбор.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>Как понять, сколько у меня клиентов</summary>
+            <div class="answer">
+              <p>
+                В приложении, в разделе партнёрской программы, виден список привязанных
+                клиентов и история начислений по каждой покупке.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    <p>
+      <strong>Остались вопросы?</strong> Пишите в поддержку в приложении 5LB или в наш
+      телеграм-бот — отвечаем по будням. Если вопрос про деньги или начисления, сразу
+      прикладывайте номер телефона и дату покупки, так разберёмся быстрее.
+    </p>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var clients = document.getElementById('clients');
+    var check = document.getElementById('check');
+    var pct = document.getElementById('pct');
+
+    var clientsVal = document.getElementById('clients-val');
+    var checkVal = document.getElementById('check-val');
+    var pctVal = document.getElementById('pct-val');
+
+    var outBonus = document.getElementById('out-bonus');
+    var outYear = document.getElementById('out-year');
+    var outPayout = document.getElementById('out-payout');
+
+    var MIN_PAYOUT = 5000;
+
+    function fmt(n) {
+      return Math.round(n).toLocaleString('ru-RU');
+    }
+
+    function update() {
+      var c = Number(clients.value);
+      var avg = Number(check.value);
+      var p = Number(pct.value);
+
+      var perMonth = Math.floor(c * avg * p / 100);
+      var perYear = perMonth * 12;
+
+      clientsVal.textContent = fmt(c);
+      checkVal.textContent = fmt(avg);
+      pctVal.textContent = p + '%';
+
+      outBonus.textContent = fmt(perMonth);
+      outYear.textContent = fmt(perYear);
+
+      if (perMonth >= MIN_PAYOUT) {
+        outPayout.textContent = 'Хватает на вывод уже в первый месяц';
+      } else {
+        var months = Math.ceil(MIN_PAYOUT / perMonth);
+        var word = months === 1 ? 'месяц' : (months < 5 ? 'месяца' : 'месяцев');
+        outPayout.textContent = 'Накопить 5 000 на вывод — примерно ' + months + ' ' + word;
+      }
+    }
+
+    [clients, check, pct].forEach(function (el) {
+      el.addEventListener('input', update);
+    });
+
+    update();
+  })();
+</script>
+</body>
+</html>
